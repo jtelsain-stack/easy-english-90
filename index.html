@@ -1,135 +1,92 @@
-
-<!DOCTYPE html>
-<html lang="ht">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<title>Easy English 90</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#eef3fa;font-family:Arial,sans-serif;color:#10264d}
-header{background:#10264d;color:white;padding:25px;text-align:center}
-main{max-width:700px;margin:auto;padding:18px}
-.card{background:white;border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 3px 12px #0001}
-button{background:#2563eb;color:white;border:0;border-radius:12px;padding:14px;font-size:16px;margin:5px 0;cursor:pointer}
-.full{width:100%}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.secondary{background:#e4edff;color:#1745a0}
-input{width:100%;padding:14px;border:1px solid #bbc9dd;border-radius:10px;font-size:18px}
-progress{width:100%;height:16px;accent-color:#2563eb}
-h1,h2,h3{margin-top:0}
-small{color:#64748b}
-#feedback{font-weight:bold}
-</style>
-</head>
-<body>
-<header>
-<h1>Easy English 90</h1>
-<p>Listen. Speak. Succeed.</p>
-</header>
-<main id="app"></main>
-<script>
-const phrases=[
-["Good morning.","Bonjou."],
-["How are you doing?","Kijan ou ye?"],
-["I'm doing well.","Mwen byen."],
-["What is your name?","Kijan ou rele?"],
-["My name is Edmond.","Mwen rele Edmond."],
-["I'm from Haiti.","Mwen soti Ayiti."],
-["I live in Orlando.","Mwen rete Orlando."],
-["I'm learning English.","M ap aprann anglè."],
-["Thank you very much.","Mèsi anpil."],
-["See you tomorrow.","N a wè demen."]
-];
-const sessions=[
-["Morning","Vocabulary"],
-["Midday","Listening"],
-["Afternoon","Speaking"],
-["Evening","Review"]
-];
-let completed=JSON.parse(localStorage.getItem("ee90")||"[]");
-let session=0,index=0;
-const app=document.getElementById("app");
-function home(){
-app.innerHTML=`
-<div class="card">
-<h2>Welcome!</h2>
-<p>Day 1 / 90 - Beginner</p>
-<progress value="${completed.length}" max="360"></progress>
-<p>${completed.length}/360 sesyon fini</p>
-</div>
-<div class="grid">
-${sessions.map((s,i)=>`
-<div class="card">
-<h3>${s[0]}</h3>
-<p>${s[1]}</p>
-<small>30 minit ${completed.includes(i)?"✓":""}</small>
-<button class="full" onclick="start(${i})">Start</button>
-</div>`).join("")}
-</div>
-<div class="card">
-<h3>My progress</h3>
-<p>${completed.length}/4 sesyon pou premye jou a.</p>
-</div>`;
-}
-function start(s){
-session=s;index=0;lesson();
-}
-function speak(rate){
-if(!("speechSynthesis" in window)){
-alert("Odyo pa disponib sou navigatè sa a.");
-return;
-}
-speechSynthesis.cancel();
-let u=new SpeechSynthesisUtterance(phrases[index][0]);
-u.lang="en-US";
-u.rate=rate;
-speechSynthesis.speak(u);
-}
-function lesson(){
-let p=phrases[index];
-app.innerHTML=`
-<button class="secondary" onclick="home()">Home</button>
-<div class="card">
-<h3>${sessions[session][1]}</h3>
-<p>Exercise ${index+1}/10</p>
-<progress value="${index+1}" max="10"></progress>
-<h2>${session===3?p[1]:p[0]}</h2>
-${session===3?`
-<input id="answer" placeholder="Ekri an anglè">
-<button class="full" onclick="check()">Check answer</button>
-<p id="feedback"></p>`:`
-<button class="full" onclick="speak(0.65)">🔊 Listen slowly</button>
-<button class="full" onclick="speak(1)">🔊 Normal speed</button>
-<button class="full secondary" onclick="translate()">Tradiksyon</button>
-<p id="translation" hidden>${p[1]}</p>
-<p>${session===2?"Repete fraz la 5 fwa byen fò.":"Koute epi repete fraz la."}</p>`}
-<button class="full" onclick="next()">${index===9?"Finish session":"Next"}</button>
-</div>`;
-}
-function translate(){
-let t=document.getElementById("translation");
-t.hidden=!t.hidden;
-}
-function check(){
-let normalize=s=>s.toLowerCase().replace(/[.,!?']/g,"").trim();
-let correct=normalize(document.getElementById("answer").value)===normalize(phrases[index][0]);
-document.getElementById("feedback").textContent=correct?"Correct!":"Repons modèl: "+phrases[index][0];
-}
-function next(){
-speechSynthesisSafe();
-if(index<9){index++;lesson();}
-else{
-if(!completed.includes(session))completed.push(session);
-localStorage.setItem("ee90",JSON.stringify(completed));
-home();
-}
-}
-function speechSynthesisSafe(){
-if("speechSynthesis" in window)speechSynthesis.cancel();
-}
-home();
-</script>
-</body>
-</html>
+<!doctype html><html lang="ht"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-capable" content="yes"><title>Easy English 90</title><style>body{margin:0;background:#eef3fa;color:#10264d;font:17px Arial}header{background:#10264d;color:white;text-align:center;padding:22px}main{max-width:720px;margin:auto;padding:16px}section{background:white;border-radius:16px;padding:18px;margin:12px 0}button,select,input{font:inherit;padding:12px;border-radius:10px;margin:5px;max-width:95%}button{background:#2563eb;color:white;border:0}input,select{border:1px solid #aaa}progress{width:100%}h1,h2{margin:8px 0}small{color:#52647a}</style><header><h1>Easy English 90</h1>Intensive Training • Listen. Speak. Succeed.</header><main id="app"></main><script>
+const raw=`Greetings|Good morning.|Bonjou.|How are you?|Kijan ou ye?
+Introductions|My name is Marie.|Mwen rele Marie.|Nice to meet you.|Mwen kontan rankontre ou.
+Origins|I am from Haiti.|Mwen soti Ayiti.|Where are you from?|Ki kote ou soti?
+Home|I live in Florida.|Mwen rete Florid.|Where do you live?|Ki kote ou rete?
+Family|I have three children.|Mwen gen twa pitit.|This is my family.|Men fanmi mwen.
+Numbers|I need two tickets.|Mwen bezwen de tikè.|There are five people.|Gen senk moun.
+Time|It is eight o'clock.|Li uitè.|What time is it?|Ki lè li ye?
+Days|Today is Monday.|Jodi a se lendi.|See you tomorrow.|N a wè demen.
+Food|I like rice.|Mwen renmen diri.|I am hungry.|Mwen grangou.
+Drinks|I need some water.|Mwen bezwen dlo.|Would you like coffee?|Èske ou ta renmen kafe?
+Colors|The car is blue.|Machin nan ble.|I like this color.|Mwen renmen koulè sa a.
+Clothes|I need a shirt.|Mwen bezwen yon chemiz.|This is too small.|Sa a twò piti.
+Weather|It is raining.|Lapli ap tonbe.|It is hot today.|Li fè cho jodi a.
+Feelings|I am happy.|Mwen kontan.|I feel tired.|Mwen santi mwen fatige.
+Daily routine|I wake up early.|Mwen leve bonè.|I go to bed at night.|Mwen al dòmi aswè.
+Present tense|I work every day.|Mwen travay chak jou.|She works at home.|Li travay lakay li.
+Questions|Do you speak English?|Èske ou pale anglè?|Where do you work?|Ki kote ou travay?
+Negatives|I do not understand.|Mwen pa konprann.|He does not drive.|Li pa kondi.
+Abilities|I can drive.|Mwen kapab kondi.|Can you help me?|Èske ou ka ede mwen?
+Requests|Please speak slowly.|Tanpri pale dousman.|Could you repeat that?|Èske ou ka repete sa?
+Possession|This is my phone.|Sa se telefòn mwen.|Is that your bag?|Èske se sak ou?
+Location|The keys are on the table.|Kle yo sou tab la.|The store is nearby.|Magazen an toupre.
+Directions|Turn left.|Vire agoch.|Go straight ahead.|Ale tou dwat.
+Transport|I take the bus.|Mwen pran bis la.|Where is the station?|Ki kote estasyon an ye?
+Shopping|How much is this?|Konbyen sa koute?|I would like to buy this.|Mwen ta renmen achte sa.
+Money|I paid in cash.|Mwen peye an lajan kach.|Can I pay by card?|Èske mwen ka peye ak kat?
+Past tense|I worked yesterday.|Mwen te travay yè.|She called me.|Li te rele mwen.
+Future|I will call tomorrow.|M ap rele demen.|We will be there.|N ap la.
+Plans|I am going to study.|Mwen pral etidye.|What are your plans?|Ki plan ou genyen?
+Review|I want to improve my English.|Mwen vle amelyore anglè mwen.|I practice every day.|Mwen pratike chak jou.
+Job interview|I have experience.|Mwen gen eksperyans.|I am available immediately.|Mwen disponib tousuit.
+Work schedule|What time does my shift start?|Ki lè orè travay mwen kòmanse?|I finish at five.|Mwen fini a senkè.
+Delivery|I have a package for you.|Mwen gen yon pakè pou ou.|Where should I leave it?|Ki kote mwen dwe kite li?
+Customer service|How can I help you?|Kijan mwen ka ede ou?|Thank you for your patience.|Mèsi pou pasyans ou.
+Phone calls|May I speak to the manager?|Èske mwen ka pale ak manadjè a?|I will call you back.|M ap rele ou ankò.
+Appointments|I need an appointment.|Mwen bezwen yon randevou.|Is Friday available?|Èske vandredi disponib?
+Doctor|I have a headache.|Tèt mwen ap fè mal.|I do not feel well.|Mwen pa santi mwen byen.
+Pharmacy|How often should I take this?|Chak konbyen tan mwen dwe pran sa?|Is there a generic version?|Èske gen yon vèsyon jenerik?
+Emergency|Please call an ambulance.|Tanpri rele yon anbilans.|I need help right now.|Mwen bezwen èd kounye a.
+Bank|I want to open an account.|Mwen vle ouvri yon kont.|What is my balance?|Konbyen lajan ki nan kont mwen?
+Bills|When is the payment due?|Ki lè peman an dwe fèt?|I need more time to pay.|Mwen bezwen plis tan pou peye.
+Housing|Is the apartment available?|Èske apatman an disponib?|How much is the rent?|Konbyen lwaye a ye?
+Repairs|The air conditioner is not working.|Èkondisyone a pa mache.|Can someone fix it?|Èske yon moun ka repare li?
+School|My child is in school.|Pitit mwen lekòl.|I need to speak to the teacher.|Mwen bezwen pale ak pwofesè a.
+Restaurant|May I see the menu?|Èske mwen ka wè meni an?|Could I have the check?|Èske mwen ka jwenn bòdwo a?
+Groceries|Where can I find eggs?|Ki kote mwen ka jwenn ze?|I need a bag, please.|Mwen bezwen yon sak, tanpri.
+Returns|I would like a refund.|Mwen ta renmen yo remèt mwen lajan mwen.|Here is my receipt.|Men resi mwen.
+Driving|I need to get gas.|Mwen bezwen mete gaz.|The road is closed.|Wout la fèmen.
+Car repair|My car makes a strange noise.|Machin mwen fè yon bri dwòl.|How much will the repair cost?|Konbyen reparasyon an ap koute?
+Insurance|I have an insurance policy.|Mwen gen yon kontra asirans.|What does it cover?|Ki sa li kouvri?
+Travel|Where is the airport?|Ki kote ayewopò a ye?|I have a reservation.|Mwen gen yon rezèvasyon.
+Hotel|I would like to check in.|Mwen ta renmen anrejistre arive mwen.|Is breakfast included?|Èske dejene ladan l?
+Comparisons|This one is cheaper.|Sa a pi bon mache.|Which one is better?|Kiyès ki pi bon?
+Preferences|I prefer tea to coffee.|Mwen prefere te pase kafe.|I would rather stay home.|Mwen ta pito rete lakay.
+Frequency|I usually walk to work.|Anjeneral mwen mache pou m al travay.|I rarely eat out.|Mwen raman manje nan restoran.
+Continuous actions|I am waiting for the bus.|M ap tann bis la.|She is cooking dinner.|L ap prepare dine.
+Past continuous|I was driving when you called.|Mwen t ap kondi lè ou rele.|They were studying.|Yo t ap etidye.
+Present perfect|I have finished my work.|Mwen fin fè travay mwen.|Have you ever been there?|Èske ou te janm ale la?
+Advice|You should get some rest.|Ou ta dwe repoze ou.|You should ask for help.|Ou ta dwe mande èd.
+Review conversation|Could you explain that again?|Èske ou ka esplike sa ankò?|Let me make sure I understand.|Kite mwen asire mwen konprann.
+Opinions|In my opinion, it is useful.|Dapre mwen, li itil.|I agree with you.|Mwen dakò avèk ou.
+Disagreement|I see your point, but I disagree.|Mwen konprann sa ou di a, men mwen pa dakò.|Let's consider another option.|Ann konsidere yon lòt opsyon.
+Reasons|I study because I want to improve.|Mwen etidye paske mwen vle amelyore.|That is why I practice.|Se poutèt sa mwen pratike.
+Conditions|If it rains, I will stay home.|Si lapli tonbe, m ap rete lakay.|If you need help, call me.|Si ou bezwen èd, rele mwen.
+Hypotheticals|If I had more time, I would travel.|Si mwen te gen plis tan, mwen ta vwayaje.|What would you do?|Ki sa ou ta fè?
+Polite requests|Would you mind opening the door?|Èske ou ta ka ouvri pòt la?|I would appreciate your help.|Mwen ta apresye èd ou.
+Clarification|What do you mean by that?|Ki sa ou vle di ak sa?|Could you give me an example?|Èske ou ka ban mwen yon egzanp?
+Problem solving|We need to find a solution.|Nou bezwen jwenn yon solisyon.|Let's try a different approach.|Ann eseye yon lòt metòd.
+Negotiation|Is there any room for negotiation?|Èske gen posiblite pou negosye?|That is more than I can afford.|Sa depase sa mwen kapab peye.
+Complaints|I am not satisfied with the service.|Mwen pa satisfè ak sèvis la.|I would like this issue resolved.|Mwen ta renmen yo rezoud pwoblèm sa a.
+Apologies|I apologize for the delay.|Mwen eskize mwen pou reta a.|It will not happen again.|Sa p ap rive ankò.
+Gratitude|I really appreciate your support.|Mwen apresye sipò ou anpil.|That means a lot to me.|Sa vle di anpil pou mwen.
+Invitations|Would you like to join us?|Èske ou ta renmen vin avèk nou?|Thank you for inviting me.|Mèsi paske ou envite mwen.
+Small talk|How was your weekend?|Kijan wikenn ou te pase?|It was nice talking to you.|Mwen te kontan pale avèk ou.
+Storytelling|Something interesting happened yesterday.|Yon bagay enteresan te rive yè.|Then we went home.|Apre sa nou te ale lakay.
+Sequencing|First, check the address.|Premyèman, verifye adrès la.|Finally, confirm the delivery.|Finalman, konfime livrezon an.
+Summarizing|The main idea is clear.|Ide prensipal la klè.|In short, we need more time.|An rezime, nou bezwen plis tan.
+News|I heard the news this morning.|Mwen tande nouvèl la maten an.|Do you know what happened?|Èske ou konnen sa ki rive?
+Technology|I forgot my password.|Mwen bliye modpas mwen.|The internet connection is slow.|Koneksyon entènèt la dousman.
+Email|I am writing to request information.|M ap ekri pou mande enfòmasyon.|I look forward to your reply.|M ap tann repons ou.
+Meetings|Let's get started.|Ann kòmanse.|Does anyone have any questions?|Èske gen moun ki gen kesyon?
+Teamwork|We can work together.|Nou ka travay ansanm.|Let me know what you need.|Fè mwen konnen sa ou bezwen.
+Goals|My goal is to speak confidently.|Objektif mwen se pale ak konfyans.|I am making progress.|M ap fè pwogrè.
+Challenges|This is difficult, but I can do it.|Sa difisil, men mwen kapab fè li.|I learn from my mistakes.|Mwen aprann nan erè mwen.
+Phrasal verbs|Please fill out this form.|Tanpri ranpli fòm sa a.|I will pick up the package.|M ap al pran pakè a.
+Reported speech|She said she was busy.|Li te di li te okipe.|He told me to wait.|Li te di mwen tann.
+Passive voice|The package was delivered.|Yo te livre pakè a.|The appointment was canceled.|Yo te anile randevou a.
+Future perfect|I will have finished by Friday.|M ap fin fè sa anvan oswa rive vandredi.|We will have arrived by noon.|N ap deja rive lè midi rive.
+Conversation practice|Could we talk about your experience?|Èske nou ka pale de eksperyans ou?|Tell me more about your plans.|Di mwen plis sou plan ou.
+Final review|I have learned a lot in ninety days.|Mwen aprann anpil nan katrevendis jou.|I will keep practicing English.|M ap kontinye pratike anglè.`;
+const days=raw.split('\n').map(x=>x.split('|'));const app=document.querySelector('#app');let d=0,s=0,i=0,items=[],score=0,answered=false;let done=[],history={};try{done=JSON.parse(localStorage.getItem('ee90v2')||'[]');history=JSON.parse(localStorage.getItem('ee90history')||'{}')}catch{};const names=['Morning · Vocabulary','Midday · Listening','Afternoon · Speaking','Evening · Review'];const extra=[['Please say that again.','Tanpri di sa ankò.'],['Could you speak more slowly?','Èske ou ka pale pi dousman?'],['I understand.','Mwen konprann.'],['I need more practice.','Mwen bezwen plis pratik.'],['Can you help me?','Èske ou ka ede mwen?'],['Let me try again.','Kite mwen eseye ankò.'],['What does that mean?','Ki sa sa vle di?'],['Thank you for your time.','Mèsi pou tan ou.']];const pairs=j=>[[days[j][1],days[j][2]],[days[j][3],days[j][4]]];const vocab=[[["hello", "bonjou"], ["goodbye", "orevwa"], ["welcome", "byenveni"], ["morning", "maten"], ["evening", "aswè"], ["night", "lannuit"], ["please", "tanpri"], ["thanks", "mèsi"], ["today", "jodi a"], ["friend", "zanmi"]], [["name", "non"], ["first", "premye"], ["last", "dènye"], ["person", "moun"], ["meet", "rankontre"], ["introduce", "prezante"], ["nice", "agreab"], ["new", "nouvo"], ["neighbor", "vwazen"], ["everyone", "tout moun"]], [["country", "peyi"], ["city", "vil"], ["island", "zile"], ["language", "lang"], ["English", "anglè"], ["Creole", "kreyòl"], ["born", "fèt"], ["from", "soti"], ["live", "viv"], ["origin", "orijin"]], [["house", "kay"], ["room", "chanm"], ["door", "pòt"], ["window", "fenèt"], ["kitchen", "kwizin"], ["bathroom", "twalèt"], ["bed", "kabann"], ["chair", "chèz"], ["table", "tab"], ["floor", "atè"]], [["mother", "manman"], ["father", "papa"], ["sister", "sè"], ["brother", "frè"], ["wife", "madanm"], ["husband", "mari"], ["child", "timoun"], ["daughter", "pitit fi"], ["son", "pitit gason"], ["parents", "paran"]], [["one", "youn"], ["two", "de"], ["three", "twa"], ["four", "kat"], ["five", "senk"], ["six", "sis"], ["seven", "sèt"], ["eight", "uit"], ["nine", "nèf"], ["ten", "dis"]], [["clock", "revèy"], ["hour", "èdtan"], ["minute", "minit"], ["second", "segonn"], ["early", "bonè"], ["late", "anreta"], ["noon", "midi"], ["midnight", "minwi"], ["time", "lè"], ["now", "kounye a"]], [["Monday", "lendi"], ["Tuesday", "madi"], ["Wednesday", "mèkredi"], ["Thursday", "jedi"], ["Friday", "vandredi"], ["Saturday", "samdi"], ["Sunday", "dimanch"], ["week", "semèn"], ["month", "mwa"], ["year", "ane"]], [["rice", "diri"], ["beans", "pwa"], ["bread", "pen"], ["chicken", "poul"], ["fish", "pwason"], ["egg", "ze"], ["fruit", "fwi"], ["vegetable", "legim"], ["meat", "vyann"], ["soup", "soup"]], [["water", "dlo"], ["coffee", "kafe"], ["tea", "te"], ["milk", "lèt"], ["juice", "ji"], ["cup", "tas"], ["bottle", "boutèy"], ["drink", "bwè"], ["thirsty", "swaf"], ["sugar", "sik"]], [["red", "wouj"], ["blue", "ble"], ["green", "vèt"], ["yellow", "jòn"], ["black", "nwa"], ["white", "blan"], ["brown", "mawon"], ["pink", "woz"], ["gray", "gri"], ["orange", "zoranj"]], [["shirt", "chemiz"], ["pants", "pantalon"], ["shoes", "soulye"], ["socks", "chosèt"], ["hat", "chapo"], ["dress", "wòb"], ["coat", "manto"], ["belt", "senti"], ["size", "gwosè"], ["clothes", "rad"]], [["rain", "lapli"], ["sun", "solèy"], ["wind", "van"], ["cloud", "nyaj"], ["hot", "cho"], ["cold", "frèt"], ["warm", "tyèd"], ["storm", "tanpèt"], ["sky", "syèl"], ["weather", "tan"]], [["happy", "kontan"], ["sad", "tris"], ["tired", "fatige"], ["angry", "fache"], ["afraid", "pè"], ["worried", "enkyè"], ["calm", "kalm"], ["excited", "antouzyas"], ["lonely", "solitè"], ["proud", "fyè"]], [["wake", "reveye"], ["sleep", "dòmi"], ["wash", "lave"], ["eat", "manje"], ["walk", "mache"], ["drive", "kondi"], ["work", "travay"], ["rest", "repoze"], ["cook", "kwit"], ["clean", "netwaye"]], [["read", "li"], ["write", "ekri"], ["listen", "koute"], ["speak", "pale"], ["learn", "aprann"], ["teach", "anseye"], ["open", "louvri"], ["close", "fèmen"], ["start", "kòmanse"], ["finish", "fini"]], [["who", "ki moun"], ["what", "kisa"], ["where", "ki kote"], ["when", "kilè"], ["why", "poukisa"], ["how", "kijan"], ["which", "kilès"], ["question", "kesyon"], ["answer", "repons"], ["ask", "mande"]], [["not", "pa"], ["never", "jamè"], ["nothing", "anyen"], ["nobody", "pèsonn"], ["without", "san"], ["wrong", "mal"], ["stop", "sispann"], ["refuse", "refize"], ["avoid", "evite"], ["deny", "demanti"]], [["can", "kapab"], ["ability", "kapasite"], ["skill", "konpetans"], ["try", "eseye"], ["practice", "pratike"], ["improve", "amelyore"], ["manage", "jere"], ["help", "ede"], ["understand", "konprann"], ["remember", "sonje"]], [["request", "demann"], ["repeat", "repete"], ["slowly", "dousman"], ["quickly", "rapidman"], ["again", "ankò"], ["wait", "tann"], ["show", "montre"], ["explain", "eksplike"], ["bring", "pote"], ["give", "bay"]], [["my", "pa mwen"], ["your", "pa ou"], ["his", "pa li"], ["our", "pa nou"], ["their", "pa yo"], ["own", "posede"], ["belong", "apatni"], ["mine", "pa mwen"], ["yours", "pa ou"], ["owner", "pwopriyetè"]], [["here", "isit"], ["there", "la"], ["inside", "andedan"], ["outside", "deyò"], ["above", "anwo"], ["below", "anba"], ["near", "pre"], ["far", "lwen"], ["behind", "dèyè"], ["between", "ant"]], [["left", "gòch"], ["right", "dwat"], ["straight", "tou dwat"], ["turn", "vire"], ["corner", "kwen"], ["street", "lari"], ["road", "wout"], ["map", "kat"], ["address", "adrès"], ["direction", "direksyon"]], [["car", "machin"], ["bus", "bis"], ["train", "tren"], ["plane", "avyon"], ["ticket", "tikè"], ["station", "estasyon"], ["airport", "ayewopò"], ["ride", "trajè"], ["trip", "vwayaj"], ["driver", "chofè"]], [["store", "magazen"], ["price", "pri"], ["buy", "achte"], ["sell", "vann"], ["cheap", "bon mache"], ["expensive", "chè"], ["cash", "lajan kach"], ["cart", "charyo"], ["receipt", "resi"], ["discount", "rabè"]], [["money", "lajan"], ["dollar", "dola"], ["cent", "santim"], ["change", "monnen"], ["pay", "peye"], ["cost", "koute"], ["total", "total"], ["amount", "kantite"], ["budget", "bidjè"], ["save", "ekonomize"]], [["went", "te ale"], ["saw", "te wè"], ["ate", "te manje"], ["drank", "te bwè"], ["worked", "te travay"], ["called", "te rele"], ["came", "te vini"], ["left", "te kite"], ["found", "te jwenn"], ["lost", "te pèdi"]], [["future", "lavni"], ["tomorrow", "demen"], ["soon", "byento"], ["later", "pita"], ["will", "pral"], ["plan", "plan"], ["expect", "atann"], ["hope", "espere"], ["next", "pwochen"], ["prepare", "prepare"]], [["goal", "objektif"], ["decide", "deside"], ["choose", "chwazi"], ["arrange", "òganize"], ["visit", "vizite"], ["travel", "vwayaje"], ["intend", "gen entansyon"], ["schedule", "orè"], ["idea", "ide"], ["project", "pwojè"]], [["review", "revizyon"], ["test", "tès"], ["score", "nòt"], ["mistake", "erè"], ["correct", "kòrèk"], ["lesson", "leson"], ["word", "mo"], ["sentence", "fraz"], ["meaning", "siyifikasyon"], ["progress", "pwogrè"]], [["job", "travay"], ["interview", "entèvyou"], ["experience", "eksperyans"], ["resume", "CV"], ["hire", "anboche"], ["employee", "anplwaye"], ["manager", "manadjè"], ["position", "pòs"], ["salary", "salè"], ["company", "konpayi"]], [["shift", "orè travay"], ["break", "poz"], ["overtime", "èdtan siplemantè"], ["weekend", "wikenn"], ["available", "disponib"], ["busy", "okipe"], ["daytime", "lajounen"], ["nighttime", "lannuit"], ["attendance", "prezans"], ["hours", "èdtan"]], [["package", "pakè"], ["delivery", "livrezon"], ["route", "wout"], ["customer", "kliyan"], ["warehouse", "depo"], ["scan", "eskane"], ["label", "etikèt"], ["porch", "galri"], ["gate", "baryè"], ["photo", "foto"]], [["service", "sèvis"], ["support", "sipò"], ["issue", "pwoblèm"], ["solution", "solisyon"], ["contact", "kontakte"], ["order", "kòmand"], ["confirm", "konfime"], ["delay", "reta"], ["status", "estati"], ["assist", "asiste"]], [["phone", "telefòn"], ["call", "rele"], ["message", "mesaj"], ["voicemail", "mesaj vokal"], ["number", "nimewo"], ["signal", "siyal"], ["ring", "sonnen"], ["hold", "tann"], ["connect", "konekte"], ["disconnect", "dekonekte"]], [["appointment", "randevou"], ["date", "dat"], ["calendar", "kalandriye"], ["book", "rezève"], ["cancel", "anile"], ["reschedule", "repwograme"], ["available", "disponib"], ["office", "biwo"], ["visit", "vizit"], ["reminder", "rapèl"]], [["doctor", "doktè"], ["nurse", "enfimyè"], ["pain", "doulè"], ["fever", "lafyèv"], ["cough", "tous"], ["headache", "maltèt"], ["symptom", "sentòm"], ["health", "sante"], ["clinic", "klinik"], ["patient", "pasyan"]], [["pharmacy", "famasi"], ["medicine", "medikaman"], ["prescription", "preskripsyon"], ["tablet", "grenn"], ["dose", "dòz"], ["refill", "renouvèlman"], ["pharmacist", "famasyen"], ["allergy", "alèji"], ["instructions", "enstriksyon"], ["side effect", "efè segondè"]], [["emergency", "ijans"], ["ambulance", "anbilans"], ["police", "lapolis"], ["fire", "dife"], ["danger", "danje"], ["safe", "an sekirite"], ["injury", "blesi"], ["accident", "aksidan"], ["urgent", "ijan"], ["rescue", "sekou"]], [["bank", "bank"], ["account", "kont"], ["deposit", "depo"], ["withdraw", "retire"], ["balance", "sold"], ["transfer", "transfè"], ["loan", "prè"], ["interest", "enterè"], ["card", "kat"], ["fee", "frè"]], [["bill", "fakti"], ["due", "dat limit"], ["payment", "peman"], ["electricity", "elektrisite"], ["internet", "entènèt"], ["rent", "lwaye"], ["monthly", "chak mwa"], ["late fee", "frè reta"], ["statement", "relevé"], ["utility", "sèvis piblik"]], [["apartment", "apatman"], ["lease", "kontra lwaye"], ["landlord", "pwopriyetè"], ["tenant", "lokatè"], ["bedroom", "chanm"], ["deposit", "depo"], ["move", "deplase"], ["building", "bilding"], ["key", "kle"], ["property", "byen"]], [["repair", "reparasyon"], ["broken", "kase"], ["leak", "flit"], ["pipe", "tiyo"], ["light", "limyè"], ["switch", "bouton"], ["tool", "zouti"], ["fix", "repare"], ["maintenance", "antretyen"], ["replace", "ranplase"]], [["school", "lekòl"], ["teacher", "pwofesè"], ["student", "elèv"], ["class", "klas"], ["homework", "devwa"], ["grade", "nòt"], ["subject", "matyè"], ["principal", "direktè"], ["classroom", "sal klas"], ["exam", "egzamen"]], [["menu", "meni"], ["meal", "repa"], ["waiter", "sèvè"], ["tip", "poubwa"], ["table", "tab"], ["reservation", "rezèvasyon"], ["appetizer", "antre"], ["dessert", "desè"], ["check", "bòdwo"], ["delicious", "bon gou"]], [["apple", "pòm"], ["banana", "bannann"], ["tomato", "tomat"], ["onion", "zonyon"], ["potato", "pòmdetè"], ["carrot", "kawòt"], ["cheese", "fwomaj"], ["butter", "bè"], ["flour", "farin"], ["salt", "sèl"]], [["return", "retounen"], ["refund", "ranbousman"], ["exchange", "echanj"], ["damaged", "domaje"], ["defective", "defektye"], ["policy", "règleman"], ["purchase", "acha"], ["original", "orijinal"], ["tag", "etikèt"], ["warranty", "garanti"]], [["traffic", "trafik"], ["lane", "liy"], ["speed", "vitès"], ["brake", "fren"], ["signal", "siyal"], ["parking", "pakin"], ["license", "lisans"], ["intersection", "kwazman"], ["seat belt", "senti sekirite"], ["highway", "otowout"]], [["engine", "motè"], ["tire", "kawotchou"], ["battery", "batri"], ["oil", "lwil"], ["mechanic", "mekanisyen"], ["wheel", "wou"], ["noise", "bri"], ["filter", "filtè"], ["transmission", "transmisyon"], ["inspection", "enspeksyon"]], [["insurance", "asirans"], ["coverage", "kouvèti"], ["claim", "reklamasyon"], ["premium", "prim"], ["deductible", "franchiz"], ["policy", "kontra"], ["agent", "ajan"], ["damage", "domaj"], ["proof", "prèv"], ["renew", "renouvle"]], [["passport", "paspò"], ["luggage", "bagaj"], ["flight", "vòl"], ["departure", "depa"], ["arrival", "arive"], ["destination", "destinasyon"], ["boarding", "anbakman"], ["customs", "ladwàn"], ["seat", "chèz"], ["terminal", "tèminal"]], [["hotel", "otèl"], ["guest", "envite"], ["reception", "resepsyon"], ["room", "chanm"], ["check-in", "anrejistreman"], ["check-out", "depa"], ["night", "lannuit"], ["reservation", "rezèvasyon"], ["towel", "sèvyèt"], ["available", "disponib"]], [["bigger", "pi gwo"], ["smaller", "pi piti"], ["better", "pi bon"], ["worse", "pi mal"], ["faster", "pi vit"], ["slower", "pi dousman"], ["higher", "pi wo"], ["lower", "pi ba"], ["equal", "egal"], ["different", "diferan"]], [["prefer", "prefere"], ["favorite", "pi renmen"], ["like", "renmen"], ["dislike", "pa renmen"], ["enjoy", "pran plezi"], ["choice", "chwa"], ["option", "opsyon"], ["taste", "gou"], ["interest", "enterè"], ["preferable", "pi bon"]], [["always", "toujou"], ["usually", "anjeneral"], ["often", "souvan"], ["sometimes", "pafwa"], ["rarely", "raman"], ["never", "jamè"], ["daily", "chak jou"], ["weekly", "chak semèn"], ["regularly", "regilyèman"], ["occasionally", "detanzantan"]], [["working", "ap travay"], ["walking", "ap mache"], ["reading", "ap li"], ["writing", "ap ekri"], ["driving", "ap kondi"], ["cooking", "ap kwit"], ["waiting", "ap tann"], ["learning", "ap aprann"], ["talking", "ap pale"], ["running", "ap kouri"]], [["while", "pandan"], ["during", "pandan"], ["before", "anvan"], ["after", "apre"], ["yesterday", "yè"], ["happened", "te rive"], ["interrupted", "te entèwonp"], ["continued", "te kontinye"], ["moment", "moman"], ["activity", "aktivite"]], [["already", "deja"], ["yet", "ankò"], ["ever", "deja"], ["since", "depi"], ["recently", "resamman"], ["finished", "fini"], ["visited", "vizite"], ["seen", "wè"], ["done", "fè"], ["been", "te ye"]], [["advice", "konsèy"], ["should", "ta dwe"], ["must", "dwe"], ["recommend", "rekòmande"], ["suggest", "sijere"], ["consider", "konsidere"], ["necessary", "nesesè"], ["important", "enpòtan"], ["careful", "pridan"], ["choice", "chwa"]], [["conversation", "konvèsasyon"], ["topic", "sijè"], ["reply", "repons"], ["discussion", "diskisyon"], ["fluency", "alèz nan pale"], ["confidence", "konfyans"], ["pronunciation", "pwononsyasyon"], ["grammar", "gramè"], ["listening", "koute"], ["speaking", "pale"]], [["opinion", "opinyon"], ["believe", "kwè"], ["think", "panse"], ["agree", "dakò"], ["view", "pwendvi"], ["point", "pwen"], ["reason", "rezon"], ["argument", "agiman"], ["perspective", "pèspektiv"], ["personal", "pèsonèl"]], [["disagree", "pa dakò"], ["however", "sepandan"], ["although", "byenke"], ["instead", "olye"], ["respect", "respekte"], ["difference", "diferans"], ["debate", "deba"], ["opposite", "opoze"], ["fair", "jis"], ["valid", "valab"]], [["because", "paske"], ["therefore", "donk"], ["cause", "kòz"], ["effect", "efè"], ["result", "rezilta"], ["explain", "eksplike"], ["evidence", "prèv"], ["example", "egzanp"], ["purpose", "bi"], ["conclusion", "konklizyon"]], [["if", "si"], ["unless", "sof si"], ["condition", "kondisyon"], ["possible", "posib"], ["otherwise", "sinon"], ["provided", "depi"], ["require", "egzije"], ["depend", "depann"], ["chance", "chans"], ["outcome", "rezilta"]], [["imagine", "imajine"], ["would", "ta"], ["could", "ta kapab"], ["might", "petèt"], ["wish", "swete"], ["suppose", "sipoze"], ["unlikely", "pa twò pwobab"], ["alternative", "altènativ"], ["scenario", "senaryo"], ["possibility", "posiblite"]], [["polite", "politès"], ["kind", "janti"], ["favor", "favè"], ["permission", "pèmisyon"], ["appreciate", "apresye"], ["allow", "pèmèt"], ["mind", "jennen"], ["request", "demann"], ["courtesy", "lakoutwazi"], ["respectful", "respektab"]], [["clarify", "klarifye"], ["detail", "detay"], ["confused", "konfonn"], ["specific", "espesifik"], ["exact", "egzak"], ["interpret", "entèprete"], ["define", "defini"], ["meaning", "siyifikasyon"], ["repeat", "repete"], ["verify", "verifye"]], [["problem", "pwoblèm"], ["solve", "rezoud"], ["identify", "idantifye"], ["analyze", "analize"], ["option", "opsyon"], ["decision", "desizyon"], ["step", "etap"], ["approach", "metòd"], ["resource", "resous"], ["success", "siksè"]], [["negotiate", "negosye"], ["offer", "òf"], ["deal", "akò"], ["agreement", "akò"], ["terms", "kondisyon"], ["price", "pri"], ["reduce", "diminye"], ["accept", "aksepte"], ["reject", "rejte"], ["compromise", "konpwomi"]], [["complaint", "plent"], ["unacceptable", "inaksetab"], ["disappointed", "desi"], ["resolve", "rezoud"], ["quality", "kalite"], ["report", "rapòte"], ["supervisor", "sipèvizè"], ["refund", "ranbousman"], ["concern", "enkyetid"], ["response", "repons"]], [["sorry", "padon"], ["apologize", "mande padon"], ["fault", "fòt"], ["mistake", "erè"], ["forgive", "padone"], ["regret", "regrèt"], ["responsibility", "responsablite"], ["honest", "onèt"], ["promise", "pwomèt"], ["understanding", "konpreyansyon"]], [["grateful", "rekonesan"], ["thankful", "rekonesan"], ["appreciation", "apresyasyon"], ["kindness", "jantiyès"], ["generous", "jenere"], ["support", "sipò"], ["gift", "kado"], ["effort", "efò"], ["thoughtful", "atantif"], ["recognize", "rekonèt"]], [["invite", "envite"], ["party", "fèt"], ["event", "evènman"], ["celebrate", "selebre"], ["join", "rantre"], ["host", "òganizatè"], ["guest", "envite"], ["accept", "aksepte"], ["decline", "refize"], ["occasion", "okazyon"]], [["hobby", "aktivite lwazi"], ["music", "mizik"], ["movie", "fim"], ["sport", "espò"], ["weather", "tan"], ["weekend", "wikenn"], ["interesting", "enteresan"], ["fun", "plezi"], ["relax", "detann"], ["chat", "koze"]], [["story", "istwa"], ["character", "pèsonaj"], ["beginning", "kòmansman"], ["ending", "fen"], ["event", "evènman"], ["memory", "souvni"], ["surprise", "sipriz"], ["describe", "dekri"], ["experience", "eksperyans"], ["detail", "detay"]], [["first", "premyèman"], ["second", "dezyèmman"], ["then", "apresa"], ["finally", "finalman"], ["next", "answit"], ["previous", "anvan"], ["sequence", "sekans"], ["process", "pwosesis"], ["order", "lòd"], ["instruction", "enstriksyon"]], [["summary", "rezime"], ["main", "prensipal"], ["idea", "ide"], ["brief", "kout"], ["key", "esansyèl"], ["point", "pwen"], ["overall", "an jeneral"], ["conclude", "konkli"], ["outline", "plan"], ["essential", "esansyèl"]], [["news", "nouvèl"], ["reporter", "jounalis"], ["article", "atik"], ["headline", "tit"], ["source", "sous"], ["fact", "reyalite"], ["update", "mizajou"], ["public", "piblik"], ["local", "lokal"], ["international", "entènasyonal"]], [["computer", "òdinatè"], ["password", "modpas"], ["screen", "ekran"], ["keyboard", "klavye"], ["download", "telechaje"], ["upload", "transfere"], ["website", "sit entènèt"], ["application", "aplikasyon"], ["network", "rezo"], ["device", "aparèy"]], [["email", "imèl"], ["subject", "sijè"], ["attachment", "pyès atache"], ["recipient", "destinatè"], ["sender", "ekspedityè"], ["reply", "reponn"], ["forward", "transfere"], ["draft", "bouyon"], ["formal", "fòmèl"], ["signature", "siyati"]], [["meeting", "reyinyon"], ["agenda", "ajanda"], ["minutes", "pwosè vèbal"], ["discussion", "diskisyon"], ["participant", "patisipan"], ["presentation", "prezantasyon"], ["decision", "desizyon"], ["task", "devwa"], ["deadline", "dat limit"], ["follow-up", "swivi"]], [["team", "ekip"], ["partner", "patnè"], ["cooperate", "kolabore"], ["share", "pataje"], ["leader", "lidè"], ["member", "manm"], ["assign", "bay responsablite"], ["coordinate", "kowòdone"], ["feedback", "kòmantè"], ["trust", "konfyans"]], [["target", "sib"], ["achievement", "reyalizasyon"], ["milestone", "etap enpòtan"], ["motivation", "motivasyon"], ["habit", "abitid"], ["discipline", "disiplin"], ["focus", "konsantre"], ["measure", "mezire"], ["improvement", "amelyorasyon"], ["commitment", "angajman"]], [["challenge", "defi"], ["obstacle", "obstak"], ["failure", "echèk"], ["attempt", "tantativ"], ["patience", "pasyans"], ["persistence", "pèseverans"], ["adapt", "adapte"], ["overcome", "simonte"], ["strength", "fòs"], ["weakness", "feblès"]], [["pick up", "al pran"], ["drop off", "depoze"], ["fill out", "ranpli"], ["look for", "chèche"], ["find out", "dekouvri"], ["turn on", "limen"], ["turn off", "etenn"], ["give up", "abandone"], ["carry on", "kontinye"], ["check in", "anrejistre"]], [["said", "te di"], ["told", "te di"], ["asked", "te mande"], ["reported", "te rapòte"], ["mentioned", "te mansyone"], ["explained", "te eksplike"], ["claimed", "te deklare"], ["promised", "te pwomèt"], ["replied", "te reponn"], ["admitted", "te admèt"]], [["delivered", "livre"], ["completed", "konplete"], ["written", "ekri"], ["built", "konstwi"], ["sent", "voye"], ["received", "resevwa"], ["approved", "apwouve"], ["rejected", "rejte"], ["repaired", "repare"], ["prepared", "prepare"]], [["by", "anvan oswa rive"], ["deadline", "dat limit"], ["completed", "fini"], ["achieved", "reyalize"], ["expected", "atann"], ["scheduled", "pwograme"], ["planned", "planifye"], ["arrived", "rive"], ["finished", "fini"], ["remaining", "ki rete"]], [["conversation", "konvèsasyon"], ["respond", "reponn"], ["elaborate", "bay plis detay"], ["describe", "dekri"], ["compare", "konpare"], ["explain", "eksplike"], ["interrupt", "entèwonp"], ["continue", "kontinye"], ["clarify", "klarifye"], ["conclude", "konkli"]], [["review", "revizyon"], ["mastery", "metriz"], ["knowledge", "konesans"], ["practice", "pratik"], ["confidence", "konfyans"], ["independence", "endepandans"], ["achievement", "reyalizasyon"], ["assessment", "evalyasyon"], ["fluency", "alèz nan pale"], ["continue", "kontinye"]]];const patterns=[["I need help.", "Mwen bezwen èd."], ["Could you help me?", "Èske ou ka ede mwen?"], ["I have a question.", "Mwen gen yon kesyon."], ["Please speak slowly.", "Tanpri pale dousman."], ["I do not understand.", "Mwen pa konprann."], ["Could you repeat that?", "Èske ou ka repete sa?"], ["Let me try again.", "Kite mwen eseye ankò."], ["What does that mean?", "Kisa sa vle di?"], ["I would like more information.", "Mwen ta renmen plis enfòmasyon."], ["Could you show me an example?", "Èske ou ka montre mwen yon egzanp?"], ["I will check and let you know.", "M ap verifye epi fè ou konnen."], ["Thank you for your patience.", "Mèsi pou pasyans ou."], ["I am not sure yet.", "Mwen poko sèten."], ["That makes sense.", "Sa fè sans."], ["Let me explain what happened.", "Kite mwen eksplike sa ki rive."], ["What do you suggest?", "Kisa ou sijere?"], ["I agree with your point.", "Mwen dakò ak pwen ou."], ["I see it differently.", "Mwen wè sa yon lòt jan."], ["Could we find another solution?", "Èske nou ka jwenn yon lòt solisyon?"], ["I appreciate your help.", "Mwen apresye èd ou."], ["The main reason is clear.", "Rezon prensipal la klè."], ["I will think about it.", "M ap reflechi sou sa."], ["Let us discuss the details.", "Ann diskite detay yo."], ["I look forward to hearing from you.", "M ap tann nouvèl ou."]];const words=j=>[...vocab[j],...vocab[(j+89)%90]];const phrases=j=>[...pairs(j),...Array.from({length:8},(_,k)=>patterns[(j*3+k)%patterns.length])];function save(){try{localStorage.setItem('ee90v2',JSON.stringify(done));localStorage.setItem('ee90history',JSON.stringify(history))}catch{}}function home(){speechSynthesis?.cancel();app.innerHTML=`<section><h2>Chwazi jou ou • 90 jou</h2><progress max="360" value="${done.length}"></progress><p>${done.length}/360 sesyon fini</p><select onchange="d=+this.value;home()">${days.map((x,j)=>`<option value="${j}" ${j===d?'selected':''}>Jou ${j+1} — ${x[0]}</option>`).join('')}</select><h2>${days[d][0]}</h2><p>${d<30?'Beginner':d<60?'Intermediate':'Advanced practice'} • 2 èdtan pa jou</p>${names.map((n,j)=>`<p><button onclick="start(${j})">${n} ${done.includes(d+'-'+j)?'✓':''}</button></p>`).join('')}<button onclick="start(4)">Egzamen ${d===89?'final':'revizyon'}</button><p>20 mo (10 sou sijè a + 10 revizyon), 10 fraz (2 sou sijè a + 8 modèl pratik).</p><p>Revizyon espase: 1, 3, 7, 14, 30 jou. Chak aparèy kenbe pwogrè pa li.</p></section>`}function start(j){s=j;i=0;score=0;answered=false;let base=phrases(d);let review=[1,3,7,14,30].filter(k=>d>=k).flatMap(k=>[...pairs(d-k),...vocab[d-k].slice(0,2)]);items=j===0?words(d):j===4?days.slice(Math.max(0,d-6),d+1).flatMap((_,k)=>[...pairs(Math.max(0,d-6)+k),...vocab[Math.max(0,d-6)+k].slice(0,2)]):j===3?[...base,...review]:base;lesson()}function speak(rate){if(!window.speechSynthesis)return; speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(items[i][0]);u.lang='en-US';u.rate=rate;speechSynthesis.speak(u)}function lesson(){answered=false;let [en,ht]=items[i];let test=s===3||s===4;app.innerHTML=`<button onclick="home()">Home</button><section><small>Jou ${d+1} · ${names[s]||'Egzamen'} · ${i+1}/${items.length}</small><h2>${s===1?'Koute san gade':test?ht:en}</h2>${!test?'<button onclick="speak(.7)">🔊 Dousman</button><button onclick="speak(1)">🔊 Normal</button>':''}<p>${['Koute mo a, repete li 5 fwa, kache tradiksyon an epi eseye sonje li. Kreye yon fraz avèk mo a.','Koute 5 fwa, ekri sa ou tande, epi repete ansanm ak odyo a.','Jwe wòl sou sijè jou a. Pale pandan 2 minit, poze yon kesyon epi reponn li.','Tradui san gade.','Tradui san gade.'][s]}</p>${s===2?'<p><button onclick="recordSpeech()">🎙️ Eseye rekonesans vwa</button><p id="speechResult"></p> Si li pa mache, itilize Voice Memos. Rekonesans mo pa yon evalyasyon aksan.</p>':''}${s===0||s===2?'<button onclick="document.getElementById(\'hint\').hidden=false">Tradiksyon</button>':''}<p id="hint" hidden>${ht}</p>${s===1||test?'<input id="answer" autocomplete="off" placeholder="Ekri an anglè"><button onclick="check()">Verifye</button><p id="feedback" aria-live="polite"></p>':''}<button id="next" onclick="next()" ${s===1||test?'disabled style="opacity:.5"':''}>${i===items.length-1?'Fini':'Next'}</button></section>`}function recordSpeech(){let R=window.SpeechRecognition||window.webkitSpeechRecognition;let out=document.getElementById('speechResult');if(!R){out.textContent='Navigatè sa a pa sipòte rekonesans vwa.';return}try{let r=new R();r.lang='en-US';r.onresult=e=>{let heard=e.results[0][0].transcript;out.textContent='Sa aparèy la tande: '+heard+' | Modèl: '+items[i][0]};r.onerror=()=>out.textContent='Mikwo oswa sèvis vwa pa disponib.';r.start();out.textContent='Pale kounye a...'}catch{out.textContent='Rekonesans vwa pa disponib.'}}function check(){if(answered)return;let norm=x=>x.toLowerCase().replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();let a=document.getElementById('answer').value;if(!a.trim())return;answered=true;let ok=norm(a)===norm(items[i][0]);if(ok)score++;document.getElementById('feedback').textContent=(ok?'Correct!':'Repons modèl: '+items[i][0]);let n=document.getElementById('next');n.disabled=false;n.style.opacity=1}function next(){if(window.speechSynthesis)speechSynthesis.cancel();if(++i<items.length){lesson();return}if(s<4&&!done.includes(d+'-'+s))done.push(d+'-'+s);if(s===1||s>=3)history[d+'-'+s]={score,total:items.length};save();app.innerHTML=`<section><h2>Sesyon fini!</h2>${s===1||s>=3?`<p>Rezilta: ${score}/${items.length}</p>`:''}<p>Kontinye pratike pandan 30 minit si ou fini bonè.</p><button onclick="home()">Retounen</button></section>`}home();</script></html>
